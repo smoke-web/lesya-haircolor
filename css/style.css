@@ -1566,3 +1566,17 @@ html:has(.ls-part) { scroll-padding-top: 58px !important; }
 
 /* Веточка в «Услугах» — фон, не занимает места */
 .sv > .sv-leaves { position: absolute; z-index: 0; }
+
+/* Переключатель языков RU / UZ / EN */
+.ls-lang { display: flex; gap: 4px; }
+.ls-lang a { font-family: "Manrope", sans-serif; font-size: 12px; font-weight: 600; letter-spacing: .08em; color: rgba(243,230,207,.7); text-decoration: none;
+  padding: 6px 9px; border-radius: 999px; border: 1px solid transparent; transition: color .3s, border-color .3s, background .3s; }
+.ls-lang a:hover { color: #f3e6cf; border-color: rgba(243,230,207,.3); }
+.ls-lang a[aria-current] { color: #2f2f20; background: #f3e6cf; }
+.ab3-menu .ls-lang { margin: 8px 18px 4px; padding-top: 12px; border-top: 1px solid rgba(230,213,189,.18); }
+.ab3-menu .ls-lang a { padding: 6px 11px; font-size: 12px; }
+.ab3-menu .ls-lang a:hover { background: none; }
+.ab3-menu .ls-lang a[aria-current] { background: #f3e6cf; }
+.ls-bar .ls-lang { flex: none; gap: 2px; padding-left: 8px; border-left: 1px solid rgba(243,230,207,.25); }
+.ls-bar .ls-lang a { padding: 5px 7px; font-size: 11px; }
+@media (max-width: 520px) { .ls-bar .ls-lang { padding-left: 4px; } .ls-bar .ls-lang a { padding: 5px 5px; font-size: 10.5px; } }

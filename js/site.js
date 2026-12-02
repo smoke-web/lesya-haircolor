@@ -1,11 +1,32 @@
+/* Языки: RU / UZ / EN */
+window.__lsL = (document.documentElement.lang || "ru").slice(0, 2);
+window.__lsT = {
+  ru: { home: "Lesya Haircolor — на главную", sections: "Разделы", lang: "Язык", words: ["Диагностика волос", "Бережное окрашивание", "Индивидуальный подход", "Сияние цвета", "Забота о качестве волос", "Lesya Haircolor"] },
+  uz: { home: "Lesya Haircolor — bosh sahifaga", sections: "Bo\u02bblimlar", lang: "Til", words: ["Soch diagnostikasi", "Ehtiyotkor bo\u02bbyash", "Individual yondashuv", "Rang jilosi", "Soch sifatiga g\u02bbamxo\u02bbrlik", "Lesya Haircolor"] },
+  en: { home: "Lesya Haircolor — home", sections: "Sections", lang: "Language", words: ["Hair diagnosis", "Gentle coloring", "Individual approach", "Radiant color", "Care for hair quality", "Lesya Haircolor"] }
+}[window.__lsL] || null;
+window.__lsLangSw = function () {
+  var L = window.__lsL, page = location.pathname.split("/").pop() || "index.html";
+  var box = document.createElement("div"); box.className = "ls-lang"; box.setAttribute("aria-label", window.__lsT.lang);
+  ["ru", "uz", "en"].forEach(function (l) {
+    var a = document.createElement("a"); a.textContent = l.toUpperCase(); a.lang = l; a.hreflang = l;
+    var pre = L === "ru" ? "" : "../";
+    a.href = pre + (l === "ru" ? "" : l + "/") + page;
+    if (l === L) a.setAttribute("aria-current", "true");
+    a.addEventListener("click", function () { if (location.hash) a.href = a.href.split("#")[0] + location.hash; });
+    box.appendChild(a);
+  });
+  return box;
+};
 /* Верхняя строка-меню: три полоски превращаются в строку при прокрутке */
 window.__lsBar = function () {
   "use strict";
   var menu = document.querySelector(".ab3-menu"); if (!menu) return;
   var bar = document.createElement("div"); bar.className = "ls-bar";
-  bar.innerHTML = '<a class="ls-bar-logo" href="index.html" aria-label="Lesya Haircolor — на главную">Lesya</a><nav aria-label="Разделы"></nav>';
+  bar.innerHTML = '<a class="ls-bar-logo" href="index.html" aria-label="' + window.__lsT.home + '">Lesya</a><nav aria-label="' + window.__lsT.sections + '"></nav>';
   var nav = bar.querySelector("nav");
-  Array.prototype.forEach.call(menu.querySelectorAll("a"), function (a) { nav.appendChild(a.cloneNode(true)); });
+  Array.prototype.forEach.call(menu.children, function (a) { if (a.tagName === "A") nav.appendChild(a.cloneNode(true)); });
+  bar.appendChild(window.__lsLangSw());
   document.body.appendChild(bar);
   var links = Array.prototype.slice.call(nav.querySelectorAll("a"));
   var page = location.pathname.split("/").pop() || "index.html";
@@ -52,7 +73,7 @@ window.__lsEnhance2 = function () {
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var hover = window.matchMedia && window.matchMedia("(hover: hover)").matches;
   /* бегущая строка между разделами длинной страницы */
-  var words = ["Диагностика волос", "Бережное окрашивание", "Индивидуальный подход", "Сияние цвета", "Забота о качестве волос", "Lesya Haircolor"];
+  var words = window.__lsT.words;
   document.querySelectorAll(".ls-part").forEach(function (sec) {
     var row = words.map(function (w) { return "<span>" + w + " <i>✦</i></span>"; }).join("");
     var m = document.createElement("div"); m.className = "ls-marquee"; m.setAttribute("aria-hidden", "true");
@@ -255,7 +276,8 @@ window.__lsEnhance = function () {
   if (window.__lsEnhance2) window.__lsEnhance2();
   if (window.__lsBar) window.__lsBar();
   reveal(); tocSpy(); floatButton();
-  fetch("content/settings.json", { cache: "no-cache" })
+  document.querySelectorAll(".ab3-menu").forEach(function (m) { m.appendChild(window.__lsLangSw()); });
+  fetch((window.__lsL === "ru" ? "" : "../") + "content/settings.json", { cache: "no-cache" })
     .then(function (r) { return r.json(); })
     .then(function (d) { S = d || {}; })
     .catch(function () {})
