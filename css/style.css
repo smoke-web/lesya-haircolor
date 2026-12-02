@@ -1563,3 +1563,6 @@ html:has(.ls-part) { scroll-padding-top: 58px !important; }
 
 /* Лого: перелив не обрезает завитки рукописных букв */
 .ab3-script, .script-logo { padding: .18em .35em .22em; margin: -.18em -.35em -.22em; overflow: visible; }
+
+/* Веточка в «Услугах» — фон, не занимает места */
+.sv > .sv-leaves { position: absolute; z-index: 0; }
