@@ -1560,3 +1560,6 @@ html:has(.ls-part) { scroll-padding-top: 58px !important; }
 @media (min-width: 761px) and (max-width: 1100px) { .ls-bar-logo { display: none; } }
 @media (prefers-reduced-motion: reduce) { .ls-bar, .ls-bar nav a { transition: none; } }
 .ls-bar nav { position: relative; }
+
+/* Лого: перелив не обрезает завитки рукописных букв */
+.ab3-script, .script-logo { padding: .18em .35em .22em; margin: -.18em -.35em -.22em; overflow: visible; }
